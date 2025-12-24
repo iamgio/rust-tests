@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use model::todo_storage::TodoStorage;
+use crate::model::todo_storage::TodoStorage;
 
 pub struct InMemoryTodoStorage {
     todos: HashMap<u32, super::todo::Todo>,
@@ -33,10 +33,14 @@ impl TodoStorage for InMemoryTodoStorage {
         self.todos.get(&id).cloned()
     }
 
-    fn complete(&mut self, id: u32) -> bool {
-        self.todos.get_mut(&id).is_some_and(|t| {
+    fn list(&self) -> Vec<super::todo::Todo> {
+        self.todos.values().cloned().collect()
+    }
+
+    fn complete(&mut self, id: u32) -> Option<super::todo::Todo> {
+        self.todos.get_mut(&id).map(|t| {
             t.completed = true;
-            true
+            t.clone()
         })
     }
 }
