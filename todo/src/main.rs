@@ -1,8 +1,10 @@
-use todo::{command::{Command, format::TodoFormatter}, model::{in_memory_todo_storage::InMemoryTodoStorage, todo_storage::TodoStorage}};
+use std::path::PathBuf;
+
+use todo::{command::{Command, format::TodoFormatter}, model::{json_todo_storage::JsonTodoStorage, todo_storage::TodoStorage}};
 
 fn main() {
     let command = Command::from_args();
-    let mut storage = InMemoryTodoStorage::new();
+    let mut storage = JsonTodoStorage::new(PathBuf::from("todos.json"));
 
     match command {
         Command::Add { description } => {
@@ -10,7 +12,6 @@ fn main() {
             println!("Added todo: {}", todo.as_formatted_string());
         }
         Command::List => {
-            println!("Listing todos");
             let todos = storage.list();
             for todo in todos {
                 println!("- {}", todo.as_formatted_string());

@@ -5,10 +5,10 @@ pub trait TodoFormatter {
 impl TodoFormatter for crate::model::todo::Todo {
     fn as_formatted_string(&self) -> String {
         format!(
-            "[{}] {} - {}",
-            self.id,
+            "[{}] {} (#{})",
             if self.completed { "x" } else { " " },
-            self.title
+            self.title,
+            self.id
         )
     }
 }
